@@ -78,6 +78,7 @@ class CollaboratorNameMismatch(config: Config) :
     }
 
     private companion object {
+
         val WORD_PATTERN = Regex("""\p{Lu}+(?!\p{Ll})|\p{Lu}?[\p{Ll}\d]+""")
     }
 }

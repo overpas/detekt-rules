@@ -70,6 +70,7 @@ class RedundantFunctionName(config: Config) :
             listOf(word, "${word}s", "${word}es").any { equals(it, ignoreCase = true) }
 
         private companion object {
+
             val WORD_PATTERN = Regex("[A-Z]+(?![a-z])|[A-Z]?[a-z0-9]+")
         }
     }

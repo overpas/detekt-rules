@@ -1,12 +1,14 @@
 package by.overpas.detekt.style
 
 import com.intellij.psi.PsiElement
+import com.intellij.psi.PsiWhiteSpace
 import org.jetbrains.kotlin.psi.KtAnonymousInitializer
 import org.jetbrains.kotlin.psi.KtBlockExpression
 import org.jetbrains.kotlin.psi.KtCallableDeclaration
 import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.psi.KtClassOrObject
 import org.jetbrains.kotlin.psi.KtDeclaration
+import org.jetbrains.kotlin.psi.KtEnumEntry
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtFunction
 import org.jetbrains.kotlin.psi.KtNameReferenceExpression
@@ -34,6 +36,16 @@ internal fun KtDeclaration.displayName(): String =
         is KtNamedDeclaration -> name ?: "<anonymous>"
         else -> text.lineSequence().first()
     }
+
+internal fun KtClassOrObject.hasInvalidBodyStart(): Boolean {
+    val body = body
+    return when {
+        body == null || body.declarations.isEmpty() -> false
+        this is KtEnumEntry -> false
+        this is KtObjectDeclaration && isObjectLiteral() -> false
+        else -> (body.lBrace?.nextSibling as? PsiWhiteSpace)?.text?.count { it == '\n' } != 2
+    }
+}
 
 internal fun KtNameReferenceExpression.declaration(): KtCallableDeclaration? {
     val name = getReferencedName()

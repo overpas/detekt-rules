@@ -74,6 +74,7 @@ class StoreTypeLeak(config: Config) :
     }
 
     private companion object {
+
         const val INTENT = "Intent"
         const val STATE = "State"
         const val LABEL = "Label"

@@ -58,6 +58,7 @@ class ConversionNameMismatch(config: Config) :
     }
 
     private companion object {
+
         val CONVERSION = Regex("(?:to|as)([A-Z]\\w*)")
         val PLURAL_ENDINGS = listOf(Regex("ies$") to "y", Regex("es$") to "", Regex("s$") to "")
     }

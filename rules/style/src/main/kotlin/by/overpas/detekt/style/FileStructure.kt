@@ -51,7 +51,9 @@ class FileStructure(config: Config) :
         config,
         "A file must follow the project layout: constants, properties, one interface, one class and functions. " +
             "Many classes are allowed only when all of them extend the file interface. " +
-            "Class and interface bodies must follow the member order too.",
+            "Class and interface bodies must follow the member order too. " +
+            "A class, interface, object or enum body with members must start with exactly one blank line after `{`, " +
+            "so no blank line and two or more blank lines are both reported.",
     ) {
 
     override fun visitKtFile(file: KtFile) {
@@ -78,6 +80,14 @@ class FileStructure(config: Config) :
             checkOrder(classOrObject.declarations, Layout.INTERFACE)
         } else {
             checkOrder(classOrObject.declarations, Layout.CLASS)
+        }
+        if (classOrObject.hasInvalidBodyStart()) {
+            report(
+                Finding(
+                    Entity.from(classOrObject),
+                    "The class body of `${classOrObject.displayName()}` must start with exactly one blank line.",
+                ),
+            )
         }
     }
 
@@ -118,6 +128,7 @@ class FileStructure(config: Config) :
     }
 
     private enum class Layout(val labels: List<String>) {
+
         TOP_LEVEL(TOP_LEVEL_SLOTS) {
             override fun slotOf(declaration: KtDeclaration): Int? =
                 when {

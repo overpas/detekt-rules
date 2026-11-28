@@ -351,6 +351,7 @@ class FileStructureTest {
     fun `an enum class with entries first passes`() {
         val code = """
             enum class Kind(val label: String) {
+
                 Totp("totp"),
                 Hotp("hotp"),
                 ;
@@ -461,6 +462,166 @@ class FileStructureTest {
                 val size: Int
 
                 private val half: Int get() = size / 2
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(0, findings.size)
+    }
+
+    @Test
+    fun `a class body without a blank line after a single-line header is reported`() {
+        val code = """
+            class Box(val size: Int) {
+                fun grow(): Box = Box(size + 1)
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `a class body with two blank lines after the header is reported`() {
+        val code = """
+            class Box(val size: Int) {
+
+
+                fun grow(): Box = Box(size + 1)
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `a class body with a blank line after a multi-line supertype list passes`() {
+        val code = """
+            internal class Foo(override val x: Int) :
+                Bar,
+                Baz {
+
+                override fun f() = Unit
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(0, findings.size)
+    }
+
+    @Test
+    fun `a class body without a blank line after a multi-line supertype list is reported`() {
+        val code = """
+            internal class Foo(override val x: Int) :
+                Bar,
+                Baz {
+                override fun f() = Unit
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `an enum body without a blank line before the entries is reported`() {
+        val code = """
+            enum class Kind {
+                Totp,
+                Hotp,
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `a nested class body without a blank line is reported`() {
+        val code = """
+            class Box {
+
+                class Content {
+                    val size = 1
+                }
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `an object body without a blank line is reported`() {
+        val code = """
+            object Boxes {
+                fun create() = Unit
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `a companion object body without a blank line is reported`() {
+        val code = """
+            class Box {
+
+                companion object {
+                    const val LIMIT = 1
+                }
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `an interface body without a blank line is reported`() {
+        val code = """
+            interface Container {
+                val size: Int
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(1, findings.size)
+    }
+
+    @Test
+    fun `an empty class body passes`() {
+        val code = """
+            class Box {
+
+                class Content { }
+
+                object Empty {}
+            }
+        """.trimIndent()
+
+        val findings = sut.lint(code)
+
+        assertEquals(0, findings.size)
+    }
+
+    @Test
+    fun `an anonymous object body without a blank line passes`() {
+        val code = """
+            val listener = object : Listener {
+                override fun onChange() = Unit
             }
         """.trimIndent()
 

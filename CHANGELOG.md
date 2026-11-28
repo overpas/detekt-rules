@@ -3,6 +3,22 @@
 All notable changes are documented in this file. The project uses
 [Semantic Versioning](https://semver.org).
 
+## 0.10.1
+
+### Changed detection
+
+- `overpas-style`: `FileStructure` reports a class, interface, object, companion object or enum
+  body with members that does not start with exactly one blank line after `{`. No blank line and
+  two or more blank lines are both reported, also when the header has a multi-line supertype list.
+  Empty bodies, enum entries and anonymous objects pass. The rule has no option for this check. To
+  keep the old behavior, add one blank line after `{` in the reported bodies, or set
+  `FileStructure: active: false` in your config, which also turns off the other layout checks.
+
+### Changed messages
+
+- `overpas-style`: `FileStructure` has a new finding message: "The class body of `<name>` must
+  start with exactly one blank line." The rule description now states the blank line requirement.
+
 ## 0.10.0
 
 ### Added rules

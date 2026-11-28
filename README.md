@@ -1208,7 +1208,7 @@ fun sum(
 
 #### `FileStructure`
 
-A file must follow the project layout: constants, properties, one interface, one class and functions. Many classes are allowed only when all of them extend the file interface. Class and interface bodies must follow the member order too.
+A file must follow the project layout: constants, properties, one interface, one class and functions. Many classes are allowed only when all of them extend the file interface. Class and interface bodies must follow the member order too. A class, interface, object or enum body with members must start with exactly one blank line after `{`, so no blank line and two or more blank lines are both reported.
 
 No options.
 
@@ -1233,6 +1233,7 @@ Passes:
 const val LIMIT = 1
 
 interface Container {
+
     val size: Int
 }
 

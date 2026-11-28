@@ -45,6 +45,7 @@ class HardcodedUrl(config: Config) :
     }
 
     private companion object {
+
         val URL = Regex("https?://", RegexOption.IGNORE_CASE)
     }
 }

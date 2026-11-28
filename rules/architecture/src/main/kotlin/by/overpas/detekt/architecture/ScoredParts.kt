@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.psi.KtObjectDeclaration
 private const val LISTED_PARTS = 3
 
 internal interface ScoredParts : Measured {
+
     val parts: List<Part>
 
     override fun total(score: (Part) -> Double): Double =
